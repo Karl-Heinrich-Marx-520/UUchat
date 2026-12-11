@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>res/images/QQ.jpg</file>
+        <file>res/icons/icon.ico</file>
+    </qresource>
+</RCC>

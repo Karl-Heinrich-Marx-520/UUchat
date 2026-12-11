@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1120</width><height>760</height></rect></property>
+  <property name="minimumSize"><size><width>960</width><height>650</height></size></property>
+  <property name="windowTitle"><string>UUchat</string></property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="shellLayout">
+    <property name="spacing"><number>0</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+    <item>
+     <widget class="QFrame" name="navigation">
+      <property name="minimumSize"><size><width>76</width><height>0</height></size></property>
+      <property name="maximumSize"><size><width>76</width><height>16777215</height></size></property>
+      <layout class="QVBoxLayout" name="navigationLayout">
+       <property name="spacing"><number>12</number></property>
+       <property name="leftMargin"><number>12</number></property>
+       <property name="topMargin"><number>24</number></property>
+       <property name="rightMargin"><number>12</number></property>
+       <property name="bottomMargin"><number>16</number></property>
+       <item><widget class="QLabel" name="selfAvatar"><property name="minimumSize"><size><width>40</width><height>40</height></size></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property><property name="toolTip"><string>我的账号</string></property></widget></item>
+       <item><widget class="QLabel" name="labelAccount"><property name="text"><string>UUchat</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property><property name="styleSheet"><string>font-size: 10px; color: #7d8da4;</string></property></widget></item>
+       <item><widget class="QPushButton" name="btnMessages"><property name="minimumSize"><size><width>48</width><height>48</height></size></property><property name="toolTip"><string>消息</string></property><property name="accessibleName"><string>消息</string></property><property name="checkable"><bool>true</bool></property><property name="checked"><bool>true</bool></property></widget></item>
+       <item><widget class="QPushButton" name="btnContacts"><property name="minimumSize"><size><width>48</width><height>48</height></size></property><property name="toolTip"><string>联系人</string></property><property name="accessibleName"><string>联系人</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+       <item><widget class="QPushButton" name="btnGroups"><property name="minimumSize"><size><width>48</width><height>48</height></size></property><property name="toolTip"><string>群聊</string></property><property name="accessibleName"><string>群聊</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+       <item><spacer name="navigationSpacer"><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+       <item><widget class="QLabel" name="labelConnection"><property name="text"><string>离线</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property><property name="wordWrap"><bool>true</bool></property><property name="styleSheet"><string>font-size: 10px; color: #63a88b;</string></property></widget></item>
+       <item><widget class="QPushButton" name="btnSettings"><property name="minimumSize"><size><width>48</width><height>42</height></size></property><property name="toolTip"><string>设置</string></property><property name="accessibleName"><string>设置</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+       <item><widget class="QPushButton" name="btnLogout"><property name="minimumSize"><size><width>48</width><height>42</height></size></property><property name="toolTip"><string>返回登录</string></property><property name="accessibleName"><string>返回登录</string></property></widget></item>
+      </layout>
+     </widget>
+    </item>
+    <item><widget class="QStackedWidget" name="pages"/></item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

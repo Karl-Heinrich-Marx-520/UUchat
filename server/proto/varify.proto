@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package uuchat.varify;
+
+message GetCodeRequest {
+  string email = 1;
+}
+
+message GetCodeReply {
+  bool accepted = 1;
+  int32 error_code = 2;
+  string message = 3;
+  string code = 4;
+}
+
+message VerifyCodeRequest {
+  string email = 1;
+  string code = 2;
+}
+
+message VerifyCodeReply {
+  bool accepted = 1;
+  int32 error_code = 2;
+  string message = 3;
+}
+
+service VarifyService {
+  rpc GetCode(GetCodeRequest) returns (GetCodeReply);
+  rpc VerifyCode(VerifyCodeRequest) returns (VerifyCodeReply);
+}
+

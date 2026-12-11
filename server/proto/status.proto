@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package uuchat.status;
+
+message NodeRequest {
+  string instance_id = 1;
+  string host = 2;
+  uint32 port = 3;
+}
+
+message NodeReply {
+  bool available = 1;
+  string instance_id = 2;
+  string host = 3;
+  uint32 port = 4;
+}
+
+message SessionRequest {
+  int64 user_id = 1;
+  // Together these fields form the Redis member "instance_id:session_id"; neither may contain ':'.
+  string instance_id = 2;
+  string session_id = 3;
+}
+
+message SessionLocation {
+  // Returned from the same reversible member format; neither identifier contains ':'.
+  string instance_id = 1;
+  string session_id = 2;
+}
+
+message SessionReply {}
+
+message SessionLocationsReply {
+  repeated SessionLocation sessions = 1;
+}
+
+service StatusService {
+  rpc RenewNode(NodeRequest) returns (NodeReply);
+  rpc RemoveNode(NodeRequest) returns (NodeReply);
+  rpc GetAvailableNode(NodeRequest) returns (NodeReply);
+  rpc RenewSession(SessionRequest) returns (SessionReply);
+  rpc RemoveSession(SessionRequest) returns (SessionReply);
+  rpc GetUserSessions(SessionRequest) returns (SessionLocationsReply);
+}

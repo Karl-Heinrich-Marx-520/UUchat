@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package uuchat.user;
+
+message RegisterRequest {
+  string username = 1;
+  // 邮箱可选；MVP 注册不再要求邮箱验证码。
+  string email = 2;
+  string password = 3;
+  reserved 4;
+  reserved "verification_code";
+}
+
+message RegisterReply {
+  bool accepted = 1;
+  int32 error_code = 2;
+  string message = 3;
+  int64 user_id = 4;
+}
+
+service UserService {
+  rpc Register(RegisterRequest) returns (RegisterReply);
+}
