@@ -4,7 +4,9 @@
 
 本教程面向第一次接触 UUchat 的使用者，带你准备本地依赖、构建程序、启动多节点聊天系统，并演示 Personal AI Agent 私聊辅助。当前 AI 功能包括对话摘要、待办提取和回复草稿；它会分析用户确认过的聊天文本，不会自行发送消息或操作账号。
 
-第一次使用有两种方式：如果 [GitHub Releases](https://github.com/Karl-Heinrich-Marx-520/UUchat/releases) 已发布 Windows 运行包，可下载后从第 3 节开始；当前仓库还没有可下载的 Release 包，因此新电脑需要先按[Windows 从源码构建教程](build-from-source-windows.md)准备依赖并构建程序。
+第一次体验可下载 [UUchat v1.0.0 Windows x64 演示包](https://github.com/Karl-Heinrich-Marx-520/UUchat/releases/download/v1.0.0/UUchat-1.0.0-windows-x64.zip)。解压后双击 `启动UUchat.cmd`；首次运行需安装并启动 Docker Desktop、联网下载 MySQL 8.4 和 Redis 7 镜像，并设置本机数据库密码。启动器会启动 3 个 ChatServer、StatusServer、GateServer 和 Qt 客户端。没有预置账号，注册两个账号并互加好友后即可演示。AI 私聊辅助需要自备 DeepSeek API Key。
+
+本教程第 3–5 节介绍在源码构建环境下手动启动依赖和服务；使用二进制包的读者可按压缩包内的 `README-先看这里.md` 操作，再从第 5 节查看私聊演示方式。
 
 ## 1. 先认识项目由什么组成
 
@@ -172,3 +174,5 @@ MySQL 持久化消息；Redis Pub/Sub 负责在线实时通知。Pub/Sub 不提�
 - [阶段七：多节点分布式出口](handoff/stage-07-concurrency-exit.md)
 - [阶段八：AI 私聊辅助出口](handoff/stage-08-private-chat-assistant-exit.md)
 - [Qt 客户端说明](../client/UUchat/README.md)
+
+

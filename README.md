@@ -47,7 +47,7 @@ Qt --HTTP 登录--> GateServer --gRPC 节点查询--> StatusServer
 
 ## 选择一种使用方式
 
-**想直接体验：** 查看 [GitHub Releases](https://github.com/Karl-Heinrich-Marx-520/UUchat/releases)。当前项目尚未发布 Windows 二进制包，发布后可从该页面下载完整客户端和服务端运行目录。
+**想直接体验：** 下载 [UUchat v1.0.0 Windows x64 演示包](https://github.com/Karl-Heinrich-Marx-520/UUchat/releases/download/v1.0.0/UUchat-1.0.0-windows-x64.zip)。解压后双击 `启动UUchat.cmd`，按提示设置本机数据库密码即可启动客户端和 3 节点服务。需要 Docker Desktop，并在首次启动时联网下载 MySQL 8.4 与 Redis 7 镜像；AI 私聊辅助需自备 DeepSeek API Key。完整步骤见[使用与展示教程](docs/personal-ai-agent-im-user-guide.md)。
 
 **想从源码构建：** 按[Windows 从源码构建教程](docs/build-from-source-windows.md)准备 MSVC、Qt、vcpkg、gRPC 和 Docker，再构建服务端与客户端。第一次使用者的启动、登录、分布式消息和 AI 演示流程见[Personal AI Agent 使用与展示教程](docs/personal-ai-agent-im-user-guide.md)。
 
@@ -78,3 +78,4 @@ model = deepseek-chat
 ## 当前范围与限制
 
 项目当前重点是节点发现、Session 位置、异步网络、消息路由、MySQL 持久化和私聊 AI 辅助。Redis Pub/Sub 用于在线通知，但不保证可靠重投；项目没有压力容量结论，也尚未实现生产级高可用、群聊后端、附件传输、自动重连或服务端模型代理。主要运行验证环境是 Windows 同机多进程。
+

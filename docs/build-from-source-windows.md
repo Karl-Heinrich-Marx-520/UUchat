@@ -2,7 +2,7 @@
 
 本文从 GitHub 克隆开始，带你在自己的 Windows 电脑上构建 UUchat 服务端和 Qt 客户端。构建产物、依赖生成文件和临时数据库都留在本机 `.work` 或 Docker 卷中；GitHub 仓库只保存源码、SQL 和说明文档。
 
-当前没有发布可直接下载的 Windows 服务端/客户端 Release 包，因此第一次使用需要按本文安装编译工具并构建。本文的服务端构建使用 MSVC x64；客户端使用 Qt 6.5 或更高版本的 Windows Kit。项目已在 Windows 同机多进程环境验证多 ChatServer 消息路由，但本文记录的是可复现构建步骤，不表示已在所有 Windows 版本或全新电脑上完成验证。
+项目已发布 [UUchat v1.0.0 Windows x64 演示包](https://github.com/Karl-Heinrich-Marx-520/UUchat/releases/download/v1.0.0/UUchat-1.0.0-windows-x64.zip)，普通使用者可下载解压后双击 `启动UUchat.cmd`。首次启动需要 Docker Desktop，并联网下载 MySQL 8.4 和 Redis 7 镜像；完整使用步骤见[使用与展示教程](personal-ai-agent-im-user-guide.md)。本文供希望从源码构建或修改项目的开发者使用：服务端使用 MSVC x64，客户端使用 Qt 6.5 或更高版本的 Windows Kit。构建步骤在项目开发环境验证过，不表示已在所有 Windows 版本或全新电脑上完成验证。
 
 ## 1. 安装构建工具
 
@@ -134,7 +134,7 @@ cmake --build .work/client-build --parallel 4
 Start-Process .work/client-build/UUchat.exe
 ```
 
-若要把 Qt 客户端交给没有 Qt 开发环境的 Windows 用户，可在构建后使用 Qt 的 `windeployqt` 部署工具，或在 Release 构建上运行项目生成的 CMake install 部署脚本。部署目录需保留 Qt Network、Qt Sql、QSQLITE 驱动、TLS 后端、平台插件、图片资源和 `config.ini`；只发送 `UUchat.exe` 无法运行。项目暂未发布预制二进制 Release 包。
+若只想体验完整系统，请直接使用本页顶部的 Windows x64 演示包。开发者需要单独分发自己构建的客户端时，可使用 Qt 的 `windeployqt` 部署工具，或运行 Release 构建生成的 CMake install 部署脚本；部署目录需保留 Qt Network、Qt Sql、QSQLITE 驱动、TLS 后端、平台插件、图片资源和 `config.ini`，只发送 `UUchat.exe` 无法运行。
 
 ## 6. 启动 MySQL 和 Redis
 
@@ -248,3 +248,4 @@ docker compose down --volumes
 - [小白使用与展示教程](personal-ai-agent-im-user-guide.md)
 - [阶段七分布式出口记录](handoff/stage-07-concurrency-exit.md)
 - [阶段八 AI 私聊辅助出口记录](handoff/stage-08-private-chat-assistant-exit.md)
+
