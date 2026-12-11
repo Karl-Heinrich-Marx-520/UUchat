@@ -4,6 +4,7 @@
 - `handoff/`：阶段出口记录，是跨对话交接阶段状态、实现范围和验收证据的主要依据。
 - `lessons/stage-阶段编号/`：按教学单元组织的代码讲解、设计说明和验证结果。
 - [Windows 从源码构建](build-from-source-windows.md)：新电脑准备依赖并构建服务端与 Qt 客户端。
+- [Windows 二进制下载](https://github.com/Karl-Heinrich-Marx-520/UUchat/releases/tag/v1.0.0)：下载并启动完整演示包。
 - `personal-ai-agent-im-user-guide.md`：面向项目使用者的启动、登录、分布式私聊和 Personal AI Agent 演示教程。
 
 当前执行范围（2026 年 12 月 11 日更新）：阶段七整体验收通过；阶段八分支 `stage/08-llm-private-assistant` 已完成模型请求客户端、私聊上下文和 UI 接入 3 个单元，Qt 构建通过，DeepSeek API 最小请求与演示摘要请求已返回 HTTP 200。详细实现见[阶段八教学单元](lessons/stage-08/)。
@@ -59,3 +60,5 @@
 [阶段五单元 12](lessons/stage-05/unit-12-qt-inbox-sync.md) 接入 `2031/2032` 自动分页补读，与实时推送按消息 ID 有序去重，完整成功页面才推进游标，读取失败可手动重试。新登录从 `0` 补读收件消息；没有本地缓存、完整双向历史或送达/已读确认。
 
 项目协作规则见仓库根目录 `AGENTS.md`。遇到路线计划、旧教程和实际代码不一致时，按 `AGENTS.md` 的信息优先级，以实际代码和日志、阶段出口记录为准。
+
+
