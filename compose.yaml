@@ -1,0 +1,30 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?copy .env.example to .env and set a password}
+      MYSQL_DATABASE: uuchat
+      MYSQL_USER: uuchat_dev
+      MYSQL_PASSWORD: ${UUCHAT_MYSQL_PASSWORD:?set UUCHAT_MYSQL_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - uuchat-mysql:/var/lib/mysql
+      - ./server/common/mysql/schema:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - uuchat-redis:/data
+
+volumes:
+  uuchat-mysql:
+  uuchat-redis:

@@ -1,6 +1,7 @@
 # Codex 临时目录和构建产物
 .work/
 .playwright-mcp/
+.env
 
 # 外部参考项目，不纳入本仓库
 参考/
