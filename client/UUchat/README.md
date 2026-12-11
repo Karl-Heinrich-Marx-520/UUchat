@@ -8,7 +8,7 @@
 
 客户端必须能连接配置的模型 API。当前端点为 `https://api.deepseek.com/chat/completions`，模型配置为 `deepseek-chat`。此直连方案面向个人本地演示，不能作为服务端托管用户密钥的生产设计。阶段八单元源码顺序见 [教学目录](../../docs/lessons/stage-08/)；2026 年 12 月 11 日已用本次提供的 Key 取得官方接口成功响应。
 
-阶段五交付范围见[阶段五出口记录](../../docs/handoff/stage-05-chat-mvp-exit.md)。阶段六已接入私聊双向历史、好友申请与处理、真实好友列表、用户精确搜索、本账号 SQLite 消息缓存及服务端最近会话恢复，2026 年 11 月 16 日整体验收通过，收尾提交按阶段流程合入 `main`。当前架构、协议、构建启动步骤与已知限制见[阶段六出口记录](../../docs/handoff/stage-06-history-friends-exit.md)；阶段七单元 1–18 已验收，最新运行拓扑与故障边界见[阶段七出口记录](../../docs/handoff/stage-07-concurrency-exit.md)，阶段七已于 2026 年 11 月 27 日整体验收通过，收尾提交按阶段流程合入 `main`，阶段八尚未开工。阶段六验收后新增的双方多连接同步见[补充单元 16](../../docs/lessons/stage-06/unit-16-multi-session-business-sync.md)。
+阶段五交付范围见[阶段五出口记录](../../docs/handoff/stage-05-chat-mvp-exit.md)。阶段六已接入私聊双向历史、好友申请与处理、真实好友列表、用户精确搜索、本账号 SQLite 消息缓存及服务端最近会话恢复，2026 年 11 月 16 日整体验收通过，收尾提交按阶段流程合入 `main`。当前架构、协议、构建启动步骤与已知限制见[阶段六出口记录](../../docs/handoff/stage-06-history-friends-exit.md)；阶段七单元 1–18 已验收，最新运行拓扑与故障边界见[阶段七出口记录](../../docs/handoff/stage-07-concurrency-exit.md)，阶段七已于 2026 年 11 月 27 日整体验收通过。阶段八已为私聊页接入摘要、待办和回复草稿辅助，构建与 API 请求情况见[阶段八出口记录](../../docs/handoff/stage-08-private-chat-assistant-exit.md)；逐步源码讲解见[阶段八教学单元](../../docs/lessons/stage-08/)。阶段六验收后新增的双方多连接同步见[补充单元 16](../../docs/lessons/stage-06/unit-16-multi-session-business-sync.md)。
 
 阶段七单元 1 增加连接心跳：认证成功后每 15 秒自动发送 `2121 {}`，识别 `2122` 后不改消息、未读或业务游标；退出、换账号和断线时停止 timer。服务端连续 45 秒未收到完整帧会关闭本条连接，窗口通过原断线流程禁用网络操作；普通业务帧也算活动。新版客户端与 ChatServer 需要配套更新；单元 2 已增加客户端无响应检测，尚无自动重连。设计与源码见[阶段七单元 1](../../docs/lessons/stage-07/unit-01-heartbeat-idle-timeout.md)。
 

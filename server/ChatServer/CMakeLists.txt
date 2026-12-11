@@ -13,12 +13,17 @@ endif()
 # 与 GateServer 使用相同的编译器和 Boost 头文件，中文注释按 UTF-8 解析。
 add_compile_options(/utf-8)
 
-set(UUCHAT_BOOST_ROOT "D:/cppsoft/boost_1_91_0/boost_1_91_0" CACHE PATH
+set(UUCHAT_BOOST_ROOT "" CACHE PATH
     "Boost 1.91.0 source root")
-set(UUCHAT_JSON_INCLUDE_DIR "D:/cppsoft/vcpkg/installed/x64-windows/include" CACHE PATH
+set(UUCHAT_JSON_INCLUDE_DIR "" CACHE PATH
     "Directory containing nlohmann/json.hpp")
-set(UUCHAT_VCPKG_ROOT "D:/cppsoft/vcpkg" CACHE PATH
+set(UUCHAT_VCPKG_ROOT "" CACHE PATH
     "vcpkg root containing the existing x64-windows packages")
+foreach(required_path IN ITEMS UUCHAT_BOOST_ROOT UUCHAT_JSON_INCLUDE_DIR UUCHAT_VCPKG_ROOT)
+    if("${${required_path}}" STREQUAL "")
+        message(FATAL_ERROR "Set -D${required_path}=... to the dependency location on this computer")
+    endif()
+endforeach()
 list(PREPEND CMAKE_PREFIX_PATH "${UUCHAT_VCPKG_ROOT}/installed/x64-windows")
 
 if(NOT EXISTS "${UUCHAT_BOOST_ROOT}/boost/asio.hpp")

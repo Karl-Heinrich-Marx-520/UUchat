@@ -20,16 +20,13 @@ GateServer 使用 Boost.Asio、Boost.Beast 和 nlohmann/json，提供单线程 H
 
 ## 构建
 
-服务器使用 MSVC、C++20 和匹配的 Visual Studio CMake 生成器。在项目根目录首次配置：
+服务器使用 MSVC、C++20 和匹配的 Visual Studio CMake 生成器。新电脑依赖安装和完整构建步骤见[Windows 从源码构建教程](../../docs/build-from-source-windows.md)。本机配置目录通过 CMake 参数提供，下面仅展示在已准备依赖后如何构建：
 
 ```powershell
-cmake -S server/GateServer -B .work/build/GateServer-mysql-msvc `
-  -G "Visual Studio 18 2026" -A x64 `
-  -DCMAKE_TOOLCHAIN_FILE=D:/cppsoft/vcpkg/scripts/buildsystems/vcpkg.cmake
 cmake --build .work/build/GateServer-mysql-msvc --config Release --target GateServer --parallel 4
 ```
 
-已有上述目录直接执行 build 即可。Boost、JSON、gRPC、protoc 路径由 CMake 中的 `UUCHAT_*` 缓存变量指定；生成的 protobuf 文件位于 `.work/generated/GateServer/`。MySQL 库位于 `server/common/mysql/`，使用 Boost.MySQL 1.91.0 和 vcpkg 的 OpenSSL；原有 gRPC/BoringSSL 隔离在 `GateVarifyRpc.dll` 中。共享认证库位于 `server/common/auth/`，继续使用已有 Redis++。构建会复制运行时依赖，运行时保留 EXE 同目录的 DLL。密码派生和 Token 随机生成使用 Windows CNG，链接系统库 bcrypt；它与 bcrypt 密码算法不是同一概念。
+Boost、JSON、gRPC 和 vcpkg 路径由 CMake 的 `UUCHAT_*` 缓存变量指定；生成的 protobuf 文件位于 `.work/generated/GateServer/`。MySQL 库位于 `server/common/mysql/`，使用 Boost.MySQL 和 vcpkg 的 OpenSSL；gRPC/BoringSSL 隔离在 `GateVarifyRpc.dll` 中。构建会复制运行时依赖，运行时保留 EXE 同目录的 DLL。
 
 Qt 客户端仍使用其原有 Qt Kit 单独构建，服务器不使用 MinGW。
 

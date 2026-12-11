@@ -1,5 +1,8 @@
-set(UUCHAT_VCPKG_ROOT "D:/cppsoft/vcpkg" CACHE PATH
+set(UUCHAT_VCPKG_ROOT "" CACHE PATH
     "vcpkg root containing the existing x64-windows Redis packages")
+if(NOT UUCHAT_VCPKG_ROOT)
+    message(FATAL_ERROR "Set -DUUCHAT_VCPKG_ROOT=... to the vcpkg root on this computer")
+endif()
 list(PREPEND CMAKE_PREFIX_PATH "${UUCHAT_VCPKG_ROOT}/installed/x64-windows")
 find_package(redis++ CONFIG REQUIRED)
 

@@ -1,10 +1,20 @@
 # 与 GateVarifyRpc 一样将 gRPC/BoringSSL 放进 DLL；主程序继续使用 MySQL/OpenSSL。
-set(UUCHAT_GRPC_SOURCE_ROOT "D:/cppsoft/grpc" CACHE PATH "gRPC source tree")
-set(UUCHAT_GRPC_BUILD_ROOT "D:/cppsoft/grpc/visualpro" CACHE PATH "MSVC gRPC build tree")
-set(UUCHAT_PROTOC "${UUCHAT_GRPC_BUILD_ROOT}/third_party/protobuf/Release/protoc.exe"
-    CACHE FILEPATH "MSVC Protocol Buffers compiler")
-set(UUCHAT_GRPC_CPP_PLUGIN "${UUCHAT_GRPC_BUILD_ROOT}/Release/grpc_cpp_plugin.exe"
-    CACHE FILEPATH "MSVC gRPC code generation plugin")
+set(UUCHAT_GRPC_SOURCE_ROOT "" CACHE PATH "gRPC source tree")
+set(UUCHAT_GRPC_BUILD_ROOT "" CACHE PATH "MSVC gRPC build tree")
+set(UUCHAT_PROTOC "" CACHE FILEPATH "MSVC Protocol Buffers compiler")
+set(UUCHAT_GRPC_CPP_PLUGIN "" CACHE FILEPATH "MSVC gRPC C++ code generation plugin")
+if(NOT UUCHAT_PROTOC)
+    set(UUCHAT_PROTOC "${UUCHAT_GRPC_BUILD_ROOT}/third_party/protobuf/Release/protoc.exe")
+endif()
+if(NOT UUCHAT_GRPC_CPP_PLUGIN)
+    set(UUCHAT_GRPC_CPP_PLUGIN "${UUCHAT_GRPC_BUILD_ROOT}/Release/grpc_cpp_plugin.exe")
+endif()
+if(NOT UUCHAT_GRPC_SOURCE_ROOT OR NOT UUCHAT_GRPC_BUILD_ROOT)
+    message(FATAL_ERROR "Set UUCHAT_GRPC_SOURCE_ROOT and UUCHAT_GRPC_BUILD_ROOT for this computer")
+endif()
+if(NOT EXISTS "${UUCHAT_PROTOC}" OR NOT EXISTS "${UUCHAT_GRPC_CPP_PLUGIN}")
+    message(FATAL_ERROR "Check UUCHAT_GRPC_BUILD_ROOT, UUCHAT_PROTOC, and UUCHAT_GRPC_CPP_PLUGIN")
+endif()
 set(UUCHAT_STATUS_PROTO "${CMAKE_CURRENT_SOURCE_DIR}/../../proto/status.proto")
 set(UUCHAT_STATUS_GENERATED "${CMAKE_CURRENT_SOURCE_DIR}/../../../.work/generated/UuchatStatusRpc")
 set(UUCHAT_STATUS_SOURCES

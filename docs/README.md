@@ -3,11 +3,12 @@
 - `teaching-plan.md`：课程目标、学习路线和原课程资料索引。路线内容用于规划；当前实现和验收事实以阶段记录为准。
 - `handoff/`：阶段出口记录，是跨对话交接阶段状态、实现范围和验收证据的主要依据。
 - `lessons/stage-阶段编号/`：按教学单元组织的代码讲解、设计说明和验证结果。
+- [Windows 从源码构建](build-from-source-windows.md)：新电脑准备依赖并构建服务端与 Qt 客户端。
 - `personal-ai-agent-im-user-guide.md`：面向项目使用者的启动、登录、分布式私聊和 Personal AI Agent 演示教程。
 
-当前执行范围（2026 年 12 月 11 日更新）：阶段七整体验收通过；阶段八分支 `stage/08-llm-private-assistant` 已完成模型请求客户端、私聊上下文和 UI 接入 3 个单元，Qt 构建通过，真实模型调用待配置 API 凭据验收。详细实现见[阶段八教学单元](lessons/stage-08/)。
+当前执行范围（2026 年 12 月 11 日更新）：阶段七整体验收通过；阶段八分支 `stage/08-llm-private-assistant` 已完成模型请求客户端、私聊上下文和 UI 接入 3 个单元，Qt 构建通过，DeepSeek API 最小请求与演示摘要请求已返回 HTTP 200。详细实现见[阶段八教学单元](lessons/stage-08/)。
 
-[阶段八出口记录](handoff/stage-08-private-chat-assistant-exit.md)汇总当前功能和运行边界。阶段八教学单元依次说明异步模型接口、私聊上下文整理和聊天页交互。
+[阶段八出口记录](handoff/stage-08-private-chat-assistant-exit.md)汇总当前功能和运行边界。新使用者可从[Windows 源码构建教程](build-from-source-windows.md)准备依赖并构建服务端与客户端，再按[项目使用和演示教程](personal-ai-agent-im-user-guide.md)运行多节点和 AI 功能。阶段八教学单元依次说明异步模型接口、私聊上下文整理和聊天页交互。
 
 阶段三出口和既有教学单元继续记录当时事实；当前取舍见 `teaching-plan.md` 的 1.2 节，不能把旧教程中的验证码或 StatusServer 要求重新当作 MVP 前置条件。
 

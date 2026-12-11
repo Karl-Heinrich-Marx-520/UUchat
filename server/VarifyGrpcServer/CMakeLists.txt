@@ -10,16 +10,26 @@ if(MSVC)
     add_compile_options(/utf-8)
 endif()
 
-set(UUCHAT_GRPC_SOURCE_ROOT "D:/cppsoft/grpc" CACHE PATH
+set(UUCHAT_GRPC_SOURCE_ROOT "" CACHE PATH
     "gRPC source tree containing headers")
-set(UUCHAT_GRPC_BUILD_ROOT "D:/cppsoft/grpc/visualpro" CACHE PATH
+set(UUCHAT_GRPC_BUILD_ROOT "" CACHE PATH
     "MSVC gRPC build tree containing Release libraries")
-set(UUCHAT_VCPKG_ROOT "D:/cppsoft/vcpkg" CACHE PATH
+set(UUCHAT_VCPKG_ROOT "" CACHE PATH
     "vcpkg root containing the x64-windows packages")
-set(UUCHAT_PROTOC "${UUCHAT_GRPC_BUILD_ROOT}/third_party/protobuf/Release/protoc.exe"
-    CACHE FILEPATH "Protocol Buffers compiler")
-set(UUCHAT_GRPC_CPP_PLUGIN "${UUCHAT_GRPC_BUILD_ROOT}/Release/grpc_cpp_plugin.exe"
-    CACHE FILEPATH "gRPC C++ code generation plugin")
+set(UUCHAT_PROTOC "" CACHE FILEPATH "Protocol Buffers compiler")
+set(UUCHAT_GRPC_CPP_PLUGIN "" CACHE FILEPATH "gRPC C++ code generation plugin")
+if(NOT UUCHAT_PROTOC)
+    set(UUCHAT_PROTOC "${UUCHAT_GRPC_BUILD_ROOT}/third_party/protobuf/Release/protoc.exe")
+endif()
+if(NOT UUCHAT_GRPC_CPP_PLUGIN)
+    set(UUCHAT_GRPC_CPP_PLUGIN "${UUCHAT_GRPC_BUILD_ROOT}/Release/grpc_cpp_plugin.exe")
+endif()
+if(NOT UUCHAT_GRPC_SOURCE_ROOT OR NOT UUCHAT_GRPC_BUILD_ROOT OR NOT UUCHAT_VCPKG_ROOT)
+    message(FATAL_ERROR "Set UUCHAT_GRPC_SOURCE_ROOT, UUCHAT_GRPC_BUILD_ROOT, and UUCHAT_VCPKG_ROOT")
+endif()
+if(NOT EXISTS "${UUCHAT_PROTOC}" OR NOT EXISTS "${UUCHAT_GRPC_CPP_PLUGIN}")
+    message(FATAL_ERROR "Check UUCHAT_GRPC_BUILD_ROOT, UUCHAT_PROTOC, and UUCHAT_GRPC_CPP_PLUGIN")
+endif()
 
 list(PREPEND CMAKE_PREFIX_PATH "${UUCHAT_VCPKG_ROOT}/installed/x64-windows")
 find_package(redis++ CONFIG REQUIRED)
